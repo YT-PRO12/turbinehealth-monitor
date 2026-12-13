@@ -16,6 +16,8 @@ class Threshold:
     valid_max: float
 
     def __post_init__(self):
+        if not isinstance(self.unit, str) or not self.unit.strip():
+            raise ValueError("Threshold unit must be a non-empty string")
         values = [self.valid_min, self.warning_min, self.healthy_min, self.healthy_max, self.warning_max, self.valid_max]
         if any(isinstance(x, bool) or not isinstance(x, Real) or not isfinite(x) for x in values):
             raise ValueError("Thresholds must be finite numbers")
